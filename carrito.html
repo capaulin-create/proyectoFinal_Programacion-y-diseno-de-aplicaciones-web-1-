@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Casa Hortensia</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #D81B60;
+            --secondary: #F06292;
+            --accent: #FF80AB;
+            --dark: #880E4F;
+            --light: #FCE4EC;
+            --bg: #FFF3F8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #FFEEF5 100%);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(216, 27, 96, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(240, 98, 146, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgShift 15s ease-in-out infinite;
+        }
+        
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logo-container {
+            padding: 8px 0;
+            text-align: center;
+        }
+        
+        .logo-container img {
+            max-width: 250px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-categories {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+        
+        .btn-categories:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+        }
+        
+        .offcanvas {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+            height: 100vh; 
+            max-height: 100vh; 
+        }
+        
+        .offcanvas-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .offcanvas-body {  
+        overflow-y: auto;
+        max-height: calc(100vh - 56px);
+        }
+        
+        
+        .list-group-item {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(216, 27, 96, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .list-group-item a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .list-group-item:hover {
+            background: rgba(216, 27, 96, 0.05);
+            transform: translateX(10px);
+        }
+        
+        .list-group-item a:hover {
+            color: var(--primary);
+        }
+        
+        .navbar {
+            border-bottom: 2px solid var(--accent);
+            padding: 8px 0;
+        }
+        
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        /* Cart Styles */
+        .cart-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .cart-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .cart-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .cart-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.15);
+        }
+        
+        .cart-item-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid var(--accent);
+        }
+        
+        .cart-item-details h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+        
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 5px;
+            font-weight: 600;
+        }
+        
+        .btn-remove {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-remove:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .cart-summary {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .summary-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(216, 27, 96, 0.1);
+        }
+        
+        .summary-row:last-child {
+            border-bottom: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 10px;
+        }
+        
+        .btn-checkout {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+        
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+        }
+        
+        .btn-continue {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .btn-continue:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .empty-cart i {
+            font-size: 5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        /* --- NUEVOS ESTILOS PARA CHECKOUT --- */
+
+        .payment-options-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .payment-option-btn {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid var(--light);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 10px;
+            flex-grow: 1;
+            margin: 0 5px;
+        }
+
+        .payment-option-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .payment-form-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .apple-pay-btn {
+            background-color: #000;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .apple-pay-btn:hover {
+            opacity: 0.8;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 30px 20px 20px;
+            margin-top: 80px;
+        }
+        
+        .footer-credit {
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-item {
+                padding: 15px;
+            }
+            
+            .cart-item-img {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .cart-title {
+                font-size: 2rem;
+            }
+            
+            .cart-summary {
+                position: static;
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center" style="padding: 8px 20px;">
+                <button class="btn btn-categories" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+                    <i class="bi bi-list"></i> Categorías
+                </button>
+            </div>
+            
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Categorías</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><a href="index.html"><i class="bi bi-house-door"></i> Inicio</a></li>
+                        <li class="list-group-item"><a href="accesorios.html"><i class="bi bi-gem"></i> Accesorios</a></li>
+                        <li class="list-group-item"><a href="ropa.html"><i class="bi bi-bag"></i> Ropa</a></li>
+                        <li class="list-group-item"><a href="hogar.html"><i class="bi bi-house-heart"></i> Hogar</a></li>
+                        <li class="list-group-item"><a href="nosotros.html"><i class="bi bi-people"></i> Nosotros</a></li>
+                        <li class="list-group-item"><a href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li>
+                        <li class="list-group-item"><a href="carrito.html"><i class="bi bi-cart"></i> Carrito</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="logo-container">
+                <img src="logofinalfinal.png" alt="Casa Hortensia Logo">
+            </div>
+            
+            <nav class="navbar navbar-expand-lg">
+                <div class="container-fluid">
+                    <div class="collapse navbar-collapse justify-content-center">
+                        <ul class="navbar-nav mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-gift"></i> Regalos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-stars"></i> Moda</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="cart-container">
+            <h1 class="cart-title" id="mainTitle"><i class="bi bi-cart3"></i> Tu Carrito de Compras</h1>
+            
+            <div class="row" id="cartContent">
+                </div>
+
+            <div class="row d-none" id="checkoutContent">
+                </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-credit">
+                <p>Creado por Cesar, Andre y Mariana. 2025. © Casa Hortensia - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    
+    <script>
+        // --- FUNCIONES DE ALMACENAMIENTO (LOCALSTORAGE) ---
+        
+        // Obtener el carrito del localStorage
+        function getCart() {
+            const cartString = localStorage.getItem('casaHortensiaCart');
+            return cartString ? JSON.parse(cartString) : [];
+        }
+
+        // Guardar el carrito en el localStorage
+        function saveCart(cart) {
+            localStorage.setItem('casaHortensiaCart', JSON.stringify(cart));
+        }
+
+        // --- FUNCIONES DE MANEJO DEL CARRITO Y PAGO ---
+
+        let cart = [];
+        let isCheckout = false;
+        
+        const cartContent = document.getElementById('cartContent');
+        const checkoutContent = document.getElementById('checkoutContent');
+        const mainTitle = document.getElementById('mainTitle');
+        
+        // Carga el carrito desde localStorage y lo renderiza
+        function loadCart() {
+            cart = getCart();
+            isCheckout = false; // Asegura que volvemos a la vista del carrito
+            renderCart();
+        }
+        
+        // Renderiza el contenido del carrito (vista principal)
+        function renderCart() {
+            if (isCheckout) {
+                // Si estamos en el checkout, solo renderizamos la forma de pago
+                renderCheckoutForm();
+                return;
+            }
+            
+            // Mostrar la vista del carrito
+            cartContent.classList.remove('d-none');
+            checkoutContent.classList.add('d-none');
+            mainTitle.innerHTML = `<i class="bi bi-cart3"></i> Tu Carrito de Compras`;
+
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="col-12">
+                        <div class="empty-cart">
+                            <i class="bi bi-cart-x"></i>
+                            <h3>Tu carrito está vacío</h3>
+                            <p>Agrega productos para comenzar tu compra</p>
+                            <a href="index.html" class="btn-checkout" style="max-width: 300px; margin: 20px auto; display: block;">
+                                Explorar Productos
+                            </a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 500 ? 0 : 50;
+            const total = subtotal + shipping;
+            
+            // Renderizar la Columna de Items
+            const itemsHTML = `
+                <div class="col-lg-8 mb-4">
+                    ${cart.map((item, index) => `
+                        <div class="cart-item">
+                            <div class="row align-items-center">
+                                <div class="col-md-2 col-3">
+                                    <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                                </div>
+                                <div class="col-md-4 col-9">
+                                    <div class="cart-item-details">
+                                        <h5>${item.name}</h5>
+                                        <p class="text-muted mb-0" style="font-size: 0.9rem;">
+                                            ${item.category} / <strong>${item.option || 'Estándar'}</strong>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6 mt-3 mt-md-0">
+                                    <div class="quantity-control">
+                                        <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">−</button>
+                                        <input type="number" class="quantity-input" value="${item.quantity}" min="1" readonly>
+                                        <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-4 text-center mt-3 mt-md-0">
+                                    <p class="cart-item-price mb-0">$${(item.price * item.quantity).toFixed(2)}</p>
+                                </div>
+                                <div class="col-md-1 col-2 text-end mt-3 mt-md-0">
+                                    <button class="btn-remove" onclick="removeItem(${index})">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Renderizar el Resumen del Pedido (Columna 4)
+            const summaryHTML = `
+                <div class="col-lg-4">
+                    <div class="cart-summary">
+                        <h3 class="summary-title">Resumen del Pedido</h3>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>$${subtotal.toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Envío</span>
+                            <span>${shipping === 0 ? 'GRATIS' : '$' + shipping.toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total</span>
+                            <span>$${total.toFixed(2)}</span>
+                        </div>
+                        <button class="btn-checkout" onclick="goToCheckout()">
+                            <i class="bi bi-credit-card"></i> Proceder al Pago
+                        </button>
+                        <a href="index.html" class="btn-continue">
+                            <i class="bi bi-arrow-left"></i> Continuar Comprando
+                        </a>
+                        ${subtotal < 500 ? '<p class="text-center mt-3" style="font-size: 0.85rem; color: var(--primary);">¡Agrega $' + (500 - subtotal).toFixed(2) + ' más para envío gratis!</p>' : ''}
+                    </div>
+                </div>
+            `;
+            
+            cartContent.innerHTML = itemsHTML + summaryHTML;
+        }
+        
+        // --- NUEVAS FUNCIONES DE CHECKOUT ---
+
+        // Función para cambiar de vista de carrito a vista de pago
+        function goToCheckout() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío. Por favor, agrega productos antes de pagar.');
+                return;
+            }
+            isCheckout = true;
+            cartContent.classList.add('d-none');
+            checkoutContent.classList.remove('d-none');
+            mainTitle.innerHTML = `<i class="bi bi-wallet2"></i> Completa tu Pago`;
+            renderCheckoutForm();
+        }
+
+        // Función para renderizar el formulario de pago
+        function renderCheckoutForm() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 500 ? 0 : 50;
+            const total = subtotal + shipping;
+
+            checkoutContent.innerHTML = `
+                <div class="col-lg-7 mx-auto">
+                    <div class="payment-form-card">
+                        <h4 class="mb-4 summary-title">Total a Pagar: $${total.toFixed(2)}</h4>
+
+                        <div class="d-flex mb-4 justify-content-around">
+                            <button class="btn payment-option-btn active" data-method="card" onclick="selectPaymentMethod('card')">
+                                <i class="bi bi-credit-card-2-front"></i> Tarjeta
+                            </button>
+                            <button class="btn payment-option-btn" data-method="paypal" onclick="selectPaymentMethod('paypal')">
+                                <i class="bi bi-paypal"></i> PayPal
+                            </button>
+                            <button class="btn payment-option-btn" data-method="applepay" onclick="selectPaymentMethod('applepay')">
+                                <i class="bi bi-apple"></i> Apple Pay
+                            </button>
+                        </div>
+
+                        <div id="cardForm" class="payment-form-details">
+                            <form onsubmit="processPayment(event, 'Tarjeta')">
+                                <div class="mb-3">
+                                    <label for="cardNumber" class="form-label">Número de Tarjeta</label>
+                                    <input type="text" class="form-control" id="cardNumber" placeholder="xxxx xxxx xxxx xxxx" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="cardName" class="form-label">Nombre en la Tarjeta</label>
+                                    <input type="text" class="form-control" id="cardName" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cardExpiry" class="form-label">Fecha de Vencimiento (MM/AA)</label>
+                                        <input type="text" class="form-control" id="cardExpiry" placeholder="MM/AA" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cardCvv" class="form-label">CVV</label>
+                                        <input type="text" class="form-control" id="cardCvv" placeholder="xxx" required>
+                                    </div>
+                                </div>
+                                <hr>
+                                <button type="submit" class="btn-checkout mt-3">
+                                    Pagar $${total.toFixed(2)} con Tarjeta
+                                </button>
+                            </form>
+                        </div>
+
+                        <div id="paypalForm" class="payment-form-details d-none">
+                            <form onsubmit="processPayment(event, 'PayPal')">
+                                <p class="text-center mb-4 text-muted">Serás redirigido a PayPal para completar tu compra de forma segura.</p>
+                                <div class="mb-3">
+                                    <label for="paypalEmail" class="form-label">Correo Electrónico de PayPal</label>
+                                    <input type="email" class="form-control" id="paypalEmail" placeholder="correo@ejemplo.com" required>
+                                </div>
+                                <hr>
+                                <button type="submit" class="btn-checkout mt-3" style="background: linear-gradient(135deg, #00457C 0%, #0070BA 100%);">
+                                    <i class="bi bi-paypal"></i> Continuar a PayPal
+                                </button>
+                            </form>
+                        </div>
+
+                        <div id="applepayForm" class="payment-form-details d-none">
+                            <form onsubmit="processPayment(event, 'Apple Pay')">
+                                <p class="text-center mb-4 text-muted">Utiliza tu dispositivo Apple para pagar de forma rápida y segura.</p>
+                                <button type="submit" class="apple-pay-btn">
+                                    <i class="bi bi-apple"></i> Pagar con Apple Pay
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <button class="btn-continue mt-4" onclick="loadCart()">
+                            <i class="bi bi-arrow-left"></i> Volver al Carrito
+                        </button>
+                    </div>
+                </div>
+            `;
+            // Asegurarse de que el método por defecto esté activo al cargar
+            selectPaymentMethod('card');
+        }
+        
+        // Función para cambiar el formulario visible
+        function selectPaymentMethod(method) {
+            // Ocultar todos los formularios
+            document.querySelectorAll('.payment-form-details').forEach(el => el.classList.add('d-none'));
+            // Mostrar el formulario seleccionado
+            document.getElementById(`${method}Form`).classList.remove('d-none');
+
+            // Actualizar el estado 'active' de los botones
+            document.querySelectorAll('.payment-option-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.payment-option-btn[data-method="${method}"]`).classList.add('active');
+        }
+
+
+        // Actualizar cantidad
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity < 1) {
+                removeItem(index); // Remover si la cantidad llega a 0
+                return;
+            }
+            saveCart(cart);
+            renderCart();
+        }
+        
+        // Remover artículo
+        function removeItem(index) {
+            if (confirm('¿Estás seguro de que quieres eliminar este producto?')) {
+                cart.splice(index, 1);
+                saveCart(cart);
+                renderCart();
+            }
+        }
+        
+        // Finalizar compra (función renombrada y actualizada)
+        function processPayment(event, paymentMethod) {
+            event.preventDefault(); // Evitar el envío real del formulario
+
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío. Por favor, agrega productos antes de pagar.');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 500 ? 0 : 50;
+            const total = subtotal + shipping;
+            
+            // Mensaje de simulación de pago
+            alert(`Procesando pago de $${total.toFixed(2)} con el método: ${paymentMethod}. ¡Gracias por tu compra!`);
+            
+            // Vaciar carrito después de la compra (simulación)
+            cart = [];
+            saveCart(cart);
+            
+            // Volver a la vista inicial (mostrará el carrito vacío)
+            isCheckout = false;
+            loadCart();
+        }
+        
+        // Inicializar carrito al cargar la página
+        loadCart();
+    </script>
+</body>
+</html>

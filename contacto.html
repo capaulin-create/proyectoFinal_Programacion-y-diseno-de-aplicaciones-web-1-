@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Casa Hortensia</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <meta name="description" content="Contáctanos - Casa Hortensia">
+    <meta name="keywords" content="contacto, casa hortensia, servicio al cliente">
+    <meta name="author" content="Casa Hortensia">
+    
+    <style>
+        :root {
+            --primary: #D81B60;
+            --secondary: #F06292;
+            --accent: #FF80AB;
+            --dark: #880E4F;
+            --light: #FCE4EC;
+            --bg: #FFF3F8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #FFEEF5 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(216, 27, 96, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(240, 98, 146, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgShift 15s ease-in-out infinite;
+        }
+        
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logo-container {
+            padding: 8px 0;
+            text-align: center;
+        }
+        
+        .logo-container img {
+            max-width: 250px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-categories {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+        
+        .btn-categories:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+        }
+        
+        .offcanvas {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+            height: 100vh; 
+            max-height: 100vh; 
+        }
+        
+        .offcanvas-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .offcanvas-body {  
+        overflow-y: auto;
+        max-height: calc(100vh - 56px);
+        }
+        
+        
+        .list-group-item {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(216, 27, 96, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .list-group-item a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .list-group-item:hover {
+            background: rgba(216, 27, 96, 0.05);
+            transform: translateX(10px);
+        }
+        
+        .list-group-item a:hover {
+            color: var(--primary);
+        }
+        
+        /* Contact Form Styles */
+        .contact-container {
+            max-width: 700px;
+            margin: 50px auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(216, 27, 96, 0.2);
+        }
+        
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        
+        .form-label {
+            color: var(--dark);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            padding: 12px 18px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(216, 27, 96, 0.2);
+            outline: none;
+        }
+        
+        .form-control::placeholder {
+            color: #aaa;
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 14px 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(216, 27, 96, 0.3);
+            margin-top: 10px;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.4);
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            padding: 20px 25px;
+        }
+        
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .modal-body h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .success-icon {
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-footer {
+            border: none;
+            padding: 15px 25px 25px;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        
+        /* Input animations */
+        .form-control:not(:placeholder-shown) {
+            border-color: var(--secondary);
+        }
+        
+        .mb-3 {
+            animation: fadeIn 0.5s ease-out backwards;
+        }
+        
+        .mb-3:nth-child(1) { animation-delay: 0.1s; }
+        .mb-3:nth-child(2) { animation-delay: 0.2s; }
+        .mb-3:nth-child(3) { animation-delay: 0.3s; }
+        .mb-3:nth-child(4) { animation-delay: 0.4s; }
+        .mb-3:nth-child(5) { animation-delay: 0.5s; }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo-container img {
+                max-width: 200px;
+            }
+            
+            .contact-container {
+                margin: 30px 15px;
+            }
+            
+            .card-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center" style="padding: 8px 20px;">
+                <button class="btn btn-categories" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+                    <i class="bi bi-list"></i> Categorías
+                </button>
+            </div>
+            
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Categorías</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><a href="index.html"><i class="bi bi-house-door"></i> Inicio</a></li>
+                        <li class="list-group-item"><a href="accesorios.html"><i class="bi bi-gem"></i> Accesorios</a></li>
+                        <li class="list-group-item"><a href="ropa.html"><i class="bi bi-bag"></i> Ropa</a></li>
+                        <li class="list-group-item"><a href="hogar.html"><i class="bi bi-house-heart"></i> Hogar</a></li>
+                        <li class="list-group-item"><a href="nosotros.html"><i class="bi bi-people"></i> Nosotros</a></li>
+                        <li class="list-group-item"><a href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li>
+                        <li class="list-group-item"><a href="carrito.html"><i class="bi bi-cart"></i> Carrito</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="logo-container">
+                <img src="logofinalfinal.png" alt="Casa Hortensia Logo">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container contact-container">
+            <div class="card contact-card">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="card-title text-center">Contáctanos</h2>
+                    
+                    <form id="formularioContacto">
+                        <div class="mb-3">
+                            <label for="nombreCompleto" class="form-label">
+                                <i class="bi bi-person-fill text-primary"></i> Nombre Completo
+                            </label>
+                            <input type="text" class="form-control" id="nombreCompleto" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="emailCliente" class="form-label">
+                                <i class="bi bi-envelope-fill text-primary"></i> Correo Electrónico
+                            </label>
+                            <input type="email" class="form-control" id="emailCliente" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label">
+                                <i class="bi bi-telephone-fill text-primary"></i> Teléfono
+                            </label>
+                            <input type="tel" class="form-control" id="telefono" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="asunto" class="form-label">
+                                <i class="bi bi-tag-fill text-primary"></i> Asunto
+                            </label>
+                            <select class="form-select" id="asunto" required>
+                                <option value="" selected>Selecciona una opción</option>
+                                <option value="productos">Consulta sobre productos</option>
+                                <option value="pedido">Seguimiento de pedido</option>
+                                <option value="sugerencia">Sugerencias</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">
+                                <i class="bi bi-chat-dots-fill text-primary"></i> Mensaje
+                            </label>
+                            <textarea class="form-control" id="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-submit w-100">
+                            <i class="bi bi-send-fill"></i> Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Confirmación -->
+        <div class="modal fade" id="modalExito" tabindex="-1" aria-labelledby="modalExitoLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalExitoLabel">
+                            ¡Mensaje Enviado!
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div class="mb-3 success-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-check-circle text-success" viewBox="0 0 16 16">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                <path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/>
+                            </svg>
+                        </div>
+                        <h4>¡Gracias por contactarnos!</h4>
+                        <p class="text-muted mb-0">Tu mensaje ha sido enviado correctamente. Nos pondremos en contacto contigo muy pronto.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Aceptar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const formulario = document.getElementById('formularioContacto');
+            const modalElement = document.getElementById('modalExito');
+            
+            formulario.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const datos = {
+                    nombre: document.getElementById('nombreCompleto').value,
+                    email: document.getElementById('emailCliente').value,
+                    telefono: document.getElementById('telefono').value,
+                    asunto: document.getElementById('asunto').value,
+                    mensaje: document.getElementById('mensaje').value
+                };
+                
+                if (datos.nombre && datos.email && datos.asunto && datos.mensaje) {
+                    console.log('Datos del formulario:', datos);
+                    
+                    const modal = new bootstrap.Modal(modalElement);
+                    modal.show();
+                    
+                    formulario.reset();
+                } else {
+                    alert('Por favor completa todos los campos requeridos');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

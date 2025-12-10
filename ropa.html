@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ropa y Moda - Casa Hortensia</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* MANTENEMOS EL MISMO ESTILO CSS DE ACCESORIOS */
+        :root {
+            --primary: #D81B60;
+            --secondary: #F06292;
+            --accent: #FF80AB;
+            --dark: #880E4F;
+            --light: #FCE4EC;
+            --bg: #FFF3F8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #FFEEF5 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(216, 27, 96, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(240, 98, 146, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgShift 15s ease-in-out infinite;
+        }
+        
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logo-container {
+            padding: 8px 0;
+            text-align: center;
+        }
+        
+        .logo-container img {
+            max-width: 250px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-categories {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+        
+        .btn-categories:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+        }
+        
+        .offcanvas {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+            height: 100vh; 
+            max-height: 100vh; 
+        }
+        
+        .offcanvas-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .offcanvas-body {  
+            overflow-y: auto;
+            max-height: calc(100vh - 56px);
+        }
+        
+        .list-group-item {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(216, 27, 96, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .list-group-item a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .list-group-item:hover {
+            background: rgba(216, 27, 96, 0.05);
+            transform: translateX(10px);
+        }
+        
+        .list-group-item a:hover {
+            color: var(--primary);
+        }
+        
+        .navbar {
+            border-bottom: 2px solid var(--accent);
+            padding: 8px 0;
+        }
+        
+        .search-form {
+            max-width: 450px;
+            margin: 0 auto 10px;
+        }
+        
+        .form-control {
+            border: 2px solid var(--accent);
+            border-radius: 25px;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(216, 27, 96, 0.2);
+        }
+        
+        .btn-search {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-search:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+        
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        /* Products Section */
+        .products-container {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: var(--dark);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(216, 27, 96, 0.2);
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #FF1744 0%, #D81B60 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        .product-body {
+            padding: 25px;
+        }
+        
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .price-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .price-original {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .price-current {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .discount-percentage {
+            background: var(--accent);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* Color Selector */
+        .option-group {
+            margin-bottom: 20px;
+        }
+        
+        .option-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: block;
+            font-size: 0.95rem;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid #E0E0E0; 
+        }
+        
+        .color-option:hover {
+            transform: scale(1.15);
+            border-color: var(--primary);
+        }
+        
+        .color-option.active {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 15px rgba(216, 27, 96, 0.4);
+        }
+        
+        .color-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Ajuste de color del check para colores claros */
+        .color-option[style*="FFFFFF"].active::after,
+        .color-option[style*="FCE4EC"].active::after,
+        .color-option[style*="D3D3D3"].active::after,
+        .color-option[style*="ffe4e1"].active::after,
+        .color-option[style*="F0F8FF"].active::after {
+            color: var(--dark);
+        }
+        
+        /* Size Selector */
+        .size-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .size-option {
+            padding: 8px 20px;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            background: white;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .size-option:hover {
+            background: var(--light);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .size-option.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Add to Cart Button */
+        .btn-add-to-cart {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-add-to-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+        }
+        
+        .btn-add-to-cart:active {
+            transform: translateY(0);
+        }
+        
+        /* Alert Messages */
+        .alert-custom {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 50px 20px 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .footer-card .card-title {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .footer-card .card-text {
+            line-height: 1.8;
+        }
+        
+        .footer-card i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        .map-wrapper {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .footer-credit {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .product-image-container {
+                height: 250px;
+            }
+            
+            .alert-custom {
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+            }
+        }
+        
+        /* Estilos específicos del Offcanvas del Carrito */
+        #cartOffcanvas .offcanvas-title {
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .mini-cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light);
+            align-items: center;
+        }
+
+        .mini-cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+            border: 1px solid var(--accent);
+        }
+
+        .mini-cart-details {
+            flex-grow: 1;
+        }
+
+        .mini-cart-details h6 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .mini-cart-details p {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .mini-cart-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .mini-cart-total {
+            padding: 15px 0;
+            margin-top: 10px;
+            border-top: 2px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center" style="padding: 8px 20px;">
+                <button class="btn btn-categories" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+                    <i class="bi bi-list"></i> Categorías
+                </button>
+                
+                <button class="btn btn-categories" data-bs-toggle="offcanvas" href="#cartOffcanvas" role="button" aria-controls="cartOffcanvas" id="cartButton">
+                    <i class="bi bi-bag"></i> Carrito (<span id="cartItemCount">0</span>)
+                </button>
+            </div>
+            
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Categorías</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><a href="index.html"><i class="bi bi-house-door"></i> Inicio</a></li>
+                        <li class="list-group-item"><a href="accesorios.html"><i class="bi bi-gem"></i> Accesorios</a></li>
+                        <li class="list-group-item"><a href="ropa.html"><i class="bi bi-bag"></i> Ropa</a></li>
+                        <li class="list-group-item"><a href="hogar.html"><i class="bi bi-house-heart"></i> Hogar</a></li>
+                        <li class="list-group-item"><a href="nosotros.html"><i class="bi bi-people"></i> Nosotros</a></li>
+                        <li class="list-group-item"><a href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li>
+                        <li class="list-group-item"><a href="carrito.html"><i class="bi bi-cart"></i> Ver Carrito Completo</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="cartOffcanvasLabel"><i class="bi bi-bag-check-fill"></i> Tu Pedido</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body" id="offcanvasCartBody">
+                    <div class="text-center p-5">
+                        <p class="text-muted">El carrito está vacío.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="logo-container">
+                <img src="logofinalfinal.png" alt="Casa Hortensia Logo">
+            </div>
+            
+            <nav class="navbar navbar-expand-lg">
+                <div class="container-fluid">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <form class="d-flex search-form" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Buscar productos..." aria-label="Search"/>
+                            <button class="btn btn-search" type="submit"><i class="bi bi-search"></i></button>
+                        </form>
+                        
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-gift"></i> Regalos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-lightning"></i> Ofertas Cyber Week</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-stars"></i> Moda</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div id="liveAlertPlaceholder"></div>
+
+    <main>
+        <div class="products-container">
+            <h1 class="page-title"><i class="bi bi-bag"></i> Ropa y Vestimenta</h1>
+            <p class="page-subtitle">Tendencias frescas y estilo único en nuestra colección de ropa</p>
+            
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-30%</div>
+                        <div class="product-image-container">
+                            <img src="https://static.zara.net/assets/public/13c1/ef48/372545308934/6e13523554a3/08152409100-p/08152409100-p.jpg?ts=1752830801816&w=744&f=auto" alt="Vestido Midi Floral" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Vestido Midi Floral</h3>
+                            <p class="product-description">Vestido de corte midi con estampado floral exclusivo, tejido ligero de algodón y ajuste en la cintura.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-original">$899.99</span>
+                                <span class="price-current">$629.99</span>
+                                <span class="discount-percentage">30% OFF</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: linear-gradient(135deg, #FFC0CB, #D81B60);" data-color="Rosa Floral" data-product="11"></div>
+                                    <div class="color-option" style="background: linear-gradient(135deg, #ADD8E6, #4682B4);" data-color="Azul Hortensia" data-product="11"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option" data-size="S" data-product="11">S</div>
+                                    <div class="size-option active" data-size="M" data-product="11">M</div>
+                                    <div class="size-option" data-size="L" data-product="11">L</div>
+                                    <div class="size-option" data-size="XL" data-product="11">XL</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(11)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://ae01.alicdn.com/kf/S8fc696661a6b4f5d86082fa286d6a9d0O/Mujer-Pullover-Soft-Cable-Knit-Crop-Sweater-Long-Sleeve-Crew-neck-Box-fit-Plain-Jumper-Teen.jpg" alt="Suéter Oversize Tejido" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Suéter Oversize de Punto</h3>
+                            <p class="product-description">Suéter cálido de punto grueso con cuello redondo. Ideal para un look cómodo y a la moda.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$749.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #F0F8FF;" data-color="Blanco Roto" data-product="12"></div>
+                                    <div class="color-option" style="background: #A9A9A9;" data-color="Gris Oscuro" data-product="12"></div>
+                                    <div class="color-option" style="background: #8B0000;" data-color="Vino" data-product="12"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option active" data-size="S/M" data-product="12">S/M</div>
+                                    <div class="size-option" data-size="L/XL" data-product="12">L/XL</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(12)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">¡Nuevo!</div>
+                        <div class="product-image-container">
+                            <img src="https://pantalonesdemezclilla.mx/cdn/shop/files/Regular-desgastados-straight-Jeans-azules-Para-Hombre_1_583e969d-aba0-4091-9d2c-d9555ff76c0f.jpg?v=1750703910&width=1445" alt="Jeans Rectos" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Jeans Rectos Tiro Alto</h3>
+                            <p class="product-description">Denim de corte recto clásico, ajuste perfecto en la cadera y tiro alto que estiliza la figura.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$699.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Lavado:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #4682B4;" data-color="Azul Oscuro" data-product="13"></div>
+                                    <div class="color-option" style="background: #87CEEB;" data-color="Azul Claro" data-product="13"></div>
+                                    <div class="color-option" style="background: #000000;" data-color="Negro" data-product="13"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option" data-size="28" data-product="13">28</div>
+                                    <div class="size-option active" data-size="30" data-product="13">30</div>
+                                    <div class="size-option" data-size="32" data-product="13">32</div>
+                                    <div class="size-option" data-size="34" data-product="13">34</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(13)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-20%</div>
+                        <div class="product-image-container">
+                            <img src="https://m.media-amazon.com/images/I/41zqA19K4YL._AC_.jpg" alt="Falda Plisada" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Falda Plisada de Piel</h3>
+                            <p class="product-description">Falda mini plisada de efecto piel. Ideal para un look atrevido y elegante de noche.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-original">$599.99</span>
+                                <span class="price-current">$479.99</span>
+                                <span class="discount-percentage">20% OFF</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #000000;" data-color="Negro" data-product="14"></div>
+                                    <div class="color-option" style="background: #8B4513;" data-color="Marrón" data-product="14"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option" data-size="XS" data-product="14">XS</div>
+                                    <div class="size-option active" data-size="S" data-product="14">S</div>
+                                    <div class="size-option" data-size="M" data-product="14">M</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(14)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://i5.walmartimages.com/asr/26bdd6cf-77a9-40e5-9336-eaa7e3214bc4.d7b1f6df9e9d4a02819ca2994312eb7a.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Blusa de Gasa" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Blusa Manga Abullonada</h3>
+                            <p class="product-description">Blusa elegante de gasa con detalle de manga voluminosa. Perfecta para un look de oficina o casual.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$429.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #FFFFFF;" data-color="Blanco" data-product="15"></div>
+                                    <div class="color-option" style="background: #000000;" data-color="Negro" data-product="15"></div>
+                                    <div class="color-option" style="background: #FCE4EC;" data-color="Rosa Claro" data-product="15"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option" data-size="S" data-product="15">S</div>
+                                    <div class="size-option" data-size="M" data-product="15">M</div>
+                                    <div class="size-option active" data-size="L" data-product="15">L</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(15)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-35%</div>
+                        <div class="product-image-container">
+                            <img src="https://static.pullandbear.net/assets/public/c28e/3b8f/ebef464990f1/a518aa4cb633/07700503800-A3M/07700503800-A3M.jpg?ts=1755618419776&w=541&f=auto" alt="Chamarra Bomber" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Chamarra Bomber Acolchada</h3>
+                            <p class="product-description">Chamarra ligera de estilo bomber, acolchada para brindar calidez sin sacrificar el estilo.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-original">$1299.99</span>
+                                <span class="price-current">$844.99</span>
+                                <span class="discount-percentage">35% OFF</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #006400;" data-color="Verde Militar" data-product="16"></div>
+                                    <div class="color-option" style="background: #000000;" data-color="Negro" data-product="16"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option active" data-size="S" data-product="16">S</div>
+                                    <div class="size-option" data-size="M" data-product="16">M</div>
+                                    <div class="size-option" data-size="L" data-product="16">L</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(16)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://app.cuidadoconelperro.com.mx/media/catalog/product/1/_/1_1532_1.jpg?optimize=medium&fit=bounds&height=&width=&width=480&quality=75" alt="Playera Básica" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Playera de Algodón Orgánico</h3>
+                            <p class="product-description">Playera cuello redondo 100% algodón orgánico. Suavidad y confort garantizados.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$249.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #FFFFFF;" data-color="Blanco" data-product="17"></div>
+                                    <div class="color-option" style="background: #000000;" data-color="Negro" data-product="17"></div>
+                                    <div class="color-option" style="background: #C0C0C0;" data-color="Gris Melange" data-product="17"></div>
+                                    <div class="color-option" style="background: #F06292;" data-color="Rosa" data-product="17"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option active" data-size="S" data-product="17">S</div>
+                                    <div class="size-option" data-size="M" data-product="17">M</div>
+                                    <div class="size-option" data-size="L" data-product="17">L</div>
+                                    <div class="size-option" data-size="XL" data-product="17">XL</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(17)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-10%</div>
+                        <div class="product-image-container">
+                            <img src="https://martinvalen.com/30907-mv_large_default/hoodie-extra-oversize-para-mujer-con-impresion-puff-slogan-en-verde.jpg" alt="Sudadera con Capucha" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Sudadera con Capucha Felpa</h3>
+                            <p class="product-description">Sudadera de felpa con interior afelpado y capucha ajustable. Máximo confort para el invierno.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-original">$799.99</span>
+                                <span class="price-current">$719.99</span>
+                                <span class="discount-percentage">10% OFF</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #4B0082;" data-color="Índigo" data-product="18"></div>
+                                    <div class="color-option" style="background: #696969;" data-color="Gris Oxford" data-product="18"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option" data-size="S" data-product="18">S</div>
+                                    <div class="size-option active" data-size="M" data-product="18">M</div>
+                                    <div class="size-option" data-size="L" data-product="18">L</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(18)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://m.media-amazon.com/images/I/31tL0urkNIL._AC_SY1000_.jpg" alt="Leggings Deportivos" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Leggings de Alta Compresión</h3>
+                            <p class="product-description">Leggings deportivos de secado rápido con soporte de cintura alta. Ideal para yoga y entrenamiento.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$549.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #000000;" data-color="Negro" data-product="19"></div>
+                                    <div class="color-option" style="background: #D81B60;" data-color="Fucsia" data-product="19"></div>
+                                    <div class="color-option" style="background: #4682B4;" data-color="Azul Rey" data-product="19"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option" data-size="S" data-product="19">S</div>
+                                    <div class="size-option active" data-size="M" data-product="19">M</div>
+                                    <div class="size-option" data-size="L" data-product="19">L</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(19)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-40%</div>
+                        <div class="product-image-container">
+                            <img src="https://m.media-amazon.com/images/I/61bq7OGbpLL.jpg" alt="Abrigo Largo de Lana" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Abrigo Largo de Lana</h3>
+                            <p class="product-description">Abrigo elegante de mezcla de lana, corte largo, solapa ancha y cinturón. Ideal para el frío.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-original">$2499.99</span>
+                                <span class="price-current">$1499.99</span>
+                                <span class="discount-percentage">40% OFF</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #A9A9A9;" data-color="Gris Claro" data-product="20"></div>
+                                    <div class="color-option" style="background: #800000;" data-color="Vino" data-product="20"></div>
+                                    <div class="color-option" style="background: #000000;" data-color="Negro" data-product="20"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Talla:</label>
+                                <div class="size-options">
+                                    <div class="size-option" data-size="S" data-product="20">S</div>
+                                    <div class="size-option active" data-size="M" data-product="20">M</div>
+                                    <div class="size-option" data-size="L" data-product="20">L</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(20)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div> 
+            
+            <div class="text-center mt-5">
+                 <button class="btn btn-categories" style="font-size: 1.1rem; padding: 12px 30px;">
+                    Ver Más Productos <i class="bi bi-arrow-down-circle"></i>
+                </button>
+            </div>
+            
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card p-4 footer-card h-100">
+                        <h4 class="card-title"><i class="bi bi-shop"></i> Casa Hortensia</h4>
+                        <p class="card-text">Tu tienda en línea de accesorios y moda con un toque artesanal. ¡Hecho con pasión para ti!</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="bi bi-geo-alt-fill"></i> México, CDMX</li>
+                            <li><i class="bi bi-telephone-fill"></i> +52 55 1234 5678</li>
+                            <li><i class="bi bi-envelope-fill"></i> contacto@hortensia.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 footer-card h-100">
+                        <h4 class="card-title"><i class="bi bi-link-45deg"></i> Enlaces Rápidos</h4>
+                        <ul class="list-unstyled">
+                            <li><a href="nosotros.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Acerca de Nosotros</a></li>
+                            <li><a href="#" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Políticas de Envío</a></li>
+                            <li><a href="#" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Devoluciones</a></li>
+                            <li><a href="#" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Preguntas Frecuentes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 footer-card">
+                        <h4 class="card-title"><i class="bi bi-map-fill"></i> Encuéntranos</h4>
+                        <div class="map-wrapper" style="height: 200px;">
+                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15049.23126830588!2d-99.1764656!3d19.4270275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5c35835%3A0x6b6a6c2f0f4b3e6e!2sCDMX%2C%20M%C3%A9xico!5e0!3m2!1ses-419!2smx!4v1703273117498!5m2!1ses-419!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-credit">© 2024 Casa Hortensia. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <script>
+        // Función para obtener el carrito del localStorage
+        function getCart() {
+            const cartString = localStorage.getItem('casaHortensiaCart');
+            return cartString ? JSON.parse(cartString) : [];
+        }
+
+        // Función para guardar el carrito en el localStorage
+        function saveCart(cart) {
+            localStorage.setItem('casaHortensiaCart', JSON.stringify(cart));
+        }
+
+        // --- FUNCIONES DEL MINI CARRITO FLOTANTE ---
+
+        function updateMiniCart() {
+            const cart = getCart();
+            const offcanvasBody = document.getElementById('offcanvasCartBody');
+            const cartItemCount = document.getElementById('cartItemCount');
+            
+            // 1. Actualizar el contador de ítems
+            const totalItems = cart.reduce((count, item) => count + item.quantity, 0);
+            if (cartItemCount) {
+                 cartItemCount.textContent = totalItems;
+            }
+            
+            if (cart.length === 0) {
+                offcanvasBody.innerHTML = `
+                    <div class="text-center p-5">
+                        <i class="bi bi-emoji-frown" style="font-size: 3rem; color: var(--accent);"></i>
+                        <p class="text-muted mt-3">Tu carrito está vacío. ¡Empieza a comprar!</p>
+                        <a href="index.html" class="btn-add-to-cart" style="width: auto;">Explorar</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            let total = 0;
+            
+            const itemsHTML = cart.map(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+
+                return `
+                    <div class="mini-cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="mini-cart-details">
+                            <h6>${item.name}</h6>
+                            <p>${item.quantity} x $${item.price.toFixed(2)}</p>
+                            <p>Opción: ${item.option || 'Estándar'}</p>
+                        </div>
+                        <span class="mini-cart-price">$${subtotal.toFixed(2)}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            // 2. Renderizar el cuerpo del Offcanvas
+            offcanvasBody.innerHTML = `
+                ${itemsHTML}
+                <div class="mini-cart-total">
+                    <span>Subtotal:</span>
+                    <span>$${total.toFixed(2)}</span>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <a href="carrito.html" class="btn-add-to-cart">
+                        <i class="bi bi-cart-check"></i> Ir a Pagar
+                    </a>
+                    <button class="btn-add-to-cart" style="background: #ccc; color: var(--dark);" data-bs-dismiss="offcanvas">
+                        Continuar Comprando
+                    </button>
+                </div>
+            `;
+        }
+
+        // Función para manejar la selección visual de opciones (colores y tamaños)
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.color-option, .size-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const selectorType = this.classList.contains('color-option') ? 'color-option' : 'size-option';
+                    
+                    // Remueve 'active' de todas las opciones del mismo tipo dentro de la tarjeta actual
+                    const container = this.closest('.product-card');
+                    container.querySelectorAll(`.${selectorType}`).forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Añade 'active' a la opción seleccionada
+                    this.classList.add('active');
+                });
+            });
+            
+            // Asegurarse de que al cargar la página haya una opción activa por defecto si no tienen una
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.querySelectorAll('.option-group').forEach(group => {
+                    const firstOption = group.querySelector('.color-option, .size-option');
+                    if (firstOption && !group.querySelector('.active')) {
+                        firstOption.classList.add('active');
+                    }
+                });
+            });
+
+            // Inicialización y Eventos del Mini Carrito
+            updateMiniCart(); // Cargar el contador al inicio
+
+            // Actualizar el mini carrito cuando se abra el Offcanvas 
+            const cartOffcanvasEl = document.getElementById('cartOffcanvas');
+            if (cartOffcanvasEl) {
+                cartOffcanvasEl.addEventListener('show.bs.offcanvas', updateMiniCart);
+            }
+        });
+
+        // Función para agregar al carrito (ACTUALIZADA con lógica de localStorage)
+        function addToCart(productId) {
+            const container = document.querySelector(`.product-card .btn-add-to-cart[onclick="addToCart(${productId})"]`).closest('.product-card');
+            
+            // 1. Recolectar detalles del producto
+            const name = container.querySelector('.product-title').textContent.trim();
+            const priceText = container.querySelector('.price-current').textContent.replace('$', '').trim();
+            const price = parseFloat(priceText);
+            const image = container.querySelector('.product-image').getAttribute('src');
+            const category = "Ropa"; 
+            
+            // 2. Recolectar opciones seleccionadas
+            let selectedOption = '';
+            
+            const activeColor = container.querySelector('.color-option.active');
+            const activeSize = container.querySelector('.size-option.active');
+
+            // Validación de opciones: si el grupo existe, debe haber una opción activa
+            if (container.querySelector('.option-group .color-options') && !activeColor) {
+                 alert('Por favor, selecciona una opción de color o estampado.');
+                 return;
+            }
+            if (container.querySelector('.option-group .size-options') && !activeSize) {
+                 alert('Por favor, selecciona una opción de talla o medida.');
+                 return;
+            }
+            
+            if (activeColor) {
+                selectedOption += activeColor.getAttribute('data-color') || '';
+            }
+            if (activeSize) {
+                if (selectedOption) selectedOption += ' / ';
+                selectedOption += activeSize.getAttribute('data-size') || '';
+            }
+            
+            // 3. Crear el objeto de producto
+            const newItem = {
+                id: productId,
+                name: name,
+                price: price,
+                quantity: 1, 
+                category: category,
+                image: image,
+                option: selectedOption || 'Estándar'
+            };
+            
+            // 4. Obtener el carrito actual
+            let cart = getCart();
+            
+            // 5. Intentar encontrar si el producto con la misma opción ya existe
+            const existingItemIndex = cart.findIndex(item => item.id === newItem.id && item.option === newItem.option);
+            
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                cart.push(newItem);
+            }
+            
+            // 6. Guardar el carrito y actualizar el mini-carrito
+            saveCart(cart);
+            updateMiniCart(); 
+
+            // Mostrar alerta de confirmación
+            alert(`"${name} (${newItem.option})" agregado al carrito.`);
+
+            // Abrir el Offcanvas para que el usuario vea el producto añadido
+            const cartOffcanvas = new bootstrap.Offcanvas(document.getElementById('cartOffcanvas'));
+            cartOffcanvas.show(); 
+        }
+    </script>
+</body>
+</html>

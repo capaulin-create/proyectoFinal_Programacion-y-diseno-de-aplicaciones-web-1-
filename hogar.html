@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogar y Decoración - Casa Hortensia</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* MANTENEMOS EL MISMO ESTILO CSS DE LAS PÁGINAS ANTERIORES */
+        :root {
+            --primary: #D81B60;
+            --secondary: #F06292;
+            --accent: #FF80AB;
+            --dark: #880E4F;
+            --light: #FCE4EC;
+            --bg: #FFF3F8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #FFEEF5 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(216, 27, 96, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(240, 98, 146, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgShift 15s ease-in-out infinite;
+        }
+        
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logo-container {
+            padding: 8px 0;
+            text-align: center;
+        }
+        
+        .logo-container img {
+            max-width: 250px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-categories {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+        
+        .btn-categories:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+        }
+        
+        .offcanvas {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+            height: 100vh; 
+            max-height: 100vh; 
+        }
+        
+        .offcanvas-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .offcanvas-body {  
+            overflow-y: auto;
+            max-height: calc(100vh - 56px);
+        }
+        
+        .list-group-item {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(216, 27, 96, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .list-group-item a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .list-group-item:hover {
+            background: rgba(216, 27, 96, 0.05);
+            transform: translateX(10px);
+        }
+        
+        .list-group-item a:hover {
+            color: var(--primary);
+        }
+        
+        .navbar {
+            border-bottom: 2px solid var(--accent);
+            padding: 8px 0;
+        }
+        
+        .search-form {
+            max-width: 450px;
+            margin: 0 auto 10px;
+        }
+        
+        .form-control {
+            border: 2px solid var(--accent);
+            border-radius: 25px;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(216, 27, 96, 0.2);
+        }
+        
+        .btn-search {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-search:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+        
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        /* Products Section */
+        .products-container {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: var(--dark);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(216, 27, 96, 0.2);
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #FF1744 0%, #D81B60 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        .product-body {
+            padding: 25px;
+        }
+        
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .price-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .price-original {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .price-current {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .discount-percentage {
+            background: var(--accent);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* Color Selector (Se usa para colores, aromas o materiales) */
+        .option-group {
+            margin-bottom: 20px;
+        }
+        
+        .option-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: block;
+            font-size: 0.95rem;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid #E0E0E0; 
+        }
+        
+        .color-option:hover {
+            transform: scale(1.15);
+            border-color: var(--primary);
+        }
+        
+        .color-option.active {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 15px rgba(216, 27, 96, 0.4);
+        }
+        
+        .color-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Ajuste de color del check para colores claros */
+        .color-option[style*="FFFFFF"].active::after,
+        .color-option[style*="FCE4EC"].active::after,
+        .color-option[style*="D3D3D3"].active::after,
+        .color-option[style*="ffe4e1"].active::after {
+            color: var(--dark);
+        }
+        
+        /* Size Selector (Se usa para tamaños de objetos o aromas/tipos) */
+        .size-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .size-option {
+            padding: 8px 20px;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            background: white;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .size-option:hover {
+            background: var(--light);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .size-option.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Add to Cart Button */
+        .btn-add-to-cart {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-add-to-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+        }
+        
+        .btn-add-to-cart:active {
+            transform: translateY(0);
+        }
+        
+        /* Alert Messages */
+        .alert-custom {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 50px 20px 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .footer-card .card-title {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .footer-card .card-text {
+            line-height: 1.8;
+        }
+        
+        .footer-card i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        .map-wrapper {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .footer-credit {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .product-image-container {
+                height: 250px;
+            }
+            
+            .alert-custom {
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+            }
+        }
+
+        /* Estilos específicos del Offcanvas del Carrito */
+        #cartOffcanvas .offcanvas-title {
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .mini-cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light);
+            align-items: center;
+        }
+
+        .mini-cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+            border: 1px solid var(--accent);
+        }
+
+        .mini-cart-details {
+            flex-grow: 1;
+        }
+
+        .mini-cart-details h6 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .mini-cart-details p {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .mini-cart-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .mini-cart-total {
+            padding: 15px 0;
+            margin-top: 10px;
+            border-top: 2px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center" style="padding: 8px 20px;">
+                <button class="btn btn-categories" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+                    <i class="bi bi-list"></i> Categorías
+                </button>
+                
+                <button class="btn btn-categories" data-bs-toggle="offcanvas" href="#cartOffcanvas" role="button" aria-controls="cartOffcanvas" id="cartButton">
+                    <i class="bi bi-bag"></i> Carrito (<span id="cartItemCount">0</span>)
+                </button>
+            </div>
+            
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Categorías</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><a href="index.html"><i class="bi bi-house-door"></i> Inicio</a></li>
+                        <li class="list-group-item"><a href="accesorios.html"><i class="bi bi-gem"></i> Accesorios</a></li>
+                        <li class="list-group-item"><a href="ropa.html"><i class="bi bi-bag"></i> Ropa</a></li>
+                        <li class="list-group-item"><a href="hogar.html"><i class="bi bi-house-heart"></i> Hogar</a></li>
+                        <li class="list-group-item"><a href="nosotros.html"><i class="bi bi-people"></i> Nosotros</a></li>
+                        <li class="list-group-item"><a href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li>
+                        <li class="list-group-item"><a href="carrito.html"><i class="bi bi-cart"></i> Ver Carrito Completo</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="cartOffcanvasLabel"><i class="bi bi-bag-check-fill"></i> Tu Pedido</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body" id="offcanvasCartBody">
+                    <div class="text-center p-5">
+                        <p class="text-muted">El carrito está vacío.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="logo-container">
+                <img src="logofinalfinal.png" alt="Casa Hortensia Logo">
+            </div>
+            
+            <nav class="navbar navbar-expand-lg">
+                <div class="container-fluid">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <form class="d-flex search-form" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Buscar productos..." aria-label="Search"/>
+                            <button class="btn btn-search" type="submit"><i class="bi bi-search"></i></button>
+                        </form>
+                        
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-gift"></i> Regalos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-lightning"></i> Ofertas Cyber Week</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-stars"></i> Moda</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div id="liveAlertPlaceholder"></div>
+
+    <main>
+        <div class="products-container">
+            <h1 class="page-title"><i class="bi bi-house-heart"></i> Decoración del Hogar</h1>
+            <p class="page-subtitle">Crea espacios cálidos y llenos de estilo con nuestra selección de artículos</p>
+            
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">Eco Friendly</div>
+                        <div class="product-image-container">
+                            <img src="https://velasmariat.com/cdn/shop/files/DSC_1361_ed4996fd-7d1e-4034-9bf8-960a16c636be_1024x1024@2x.jpg?v=1710018042" alt="Vela Aromática de Soja" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Vela de Soja Artesanal</h3>
+                            <p class="product-description">Vela ecológica de cera de soja, con pabilo de algodón y más de 50 horas de duración. Relajación instantánea.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$349.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Aroma:</label>
+                                <div class="size-options">
+                                    <div class="size-option active" data-size="Lavanda" data-product="21">Lavanda</div>
+                                    <div class="size-option" data-size="Vainilla" data-product="21">Vainilla</div>
+                                    <div class="size-option" data-size="Sándalo" data-product="21">Sándalo</div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Tamaño:</label>
+                                <div class="size-options">
+                                    <div class="size-option active" data-size="200gr" data-product="21">200gr</div>
+                                    <div class="size-option" data-size="350gr" data-product="21">350gr</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(21)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-25%</div>
+                        <div class="product-image-container">
+                            <img src="https://http2.mlstatic.com/D_NQ_NP_713051-MLM72367098839_102023-O-tapete-sala-nordico-gris-blanco-140x20-100-algodon.webp" alt="Tapete de Algodón" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Tapete Bohemio Tejido</h3>
+                            <p class="product-description">Tapete 100% algodón, tejido a mano con patrón geométrico. Perfecto para sala o dormitorio.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-original">$1599.99</span>
+                                <span class="price-current">$1199.99</span>
+                                <span class="discount-percentage">25% OFF</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #F5F5DC;" data-color="Beige/Crema" data-product="22"></div>
+                                    <div class="color-option" style="background: #D3D3D3;" data-color="Gris Melange" data-product="22"></div>
+                                    <div class="color-option" style="background: #8B4513;" data-color="Terracota" data-product="22"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Medida (mt):</label>
+                                <div class="size-options">
+                                    <div class="size-option" data-size="1.2x1.8m" data-product="22">1.2x1.8m</div>
+                                    <div class="size-option active" data-size="1.6x2.3m" data-product="22">1.6x2.3m</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(22)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://cantia.com.mx/cdn/shop/files/A16419_d1658d47-9138-4120-b879-e8bc080dba0a.png?v=1714063356" alt="Macetas de Cerámica" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Set 3 Macetas Cerámica</h3>
+                            <p class="product-description">Macetas de cerámica con acabado mate, perfectas para suculentas o plantas de interior pequeñas.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$589.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Acabado:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #FFFFFF; border: 2px solid #333;" data-color="Blanco Mate" data-product="23"></div>
+                                    <div class="color-option" style="background: #808080;" data-color="Gris Cemento" data-product="23"></div>
+                                    <div class="color-option" style="background: #F06292;" data-color="Rosa Pastel" data-product="23"></div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(23)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">Oferta 2x1</div>
+                        <div class="product-image-container">
+                            <img src="https://www.mueblesamerica.mx/img/1024/1024/resize/A/L/ALEJ00031_x1_1.jpg" alt="Cojín de Terciopelo" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Cojín Terciopelo Lujo</h3>
+                            <p class="product-description">Cojín de terciopelo suave y relleno de alta densidad. Ideal para dar un toque sofisticado a tu sofá.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$379.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #4B0082;" data-color="Violeta Oscuro" data-product="24"></div>
+                                    <div class="color-option" style="background: #008080;" data-color="Verde Menta" data-product="24"></div>
+                                    <div class="color-option" style="background: #D81B60;" data-color="Fucsia" data-product="24"></div>
+                                    <div class="color-option" style="background: #FFD700;" data-color="Dorado" data-product="24"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Medida:</label>
+                                <div class="size-options">
+                                    <div class="size-option active" data-size="45x45cm" data-product="24">45x45cm</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(24)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://m.media-amazon.com/images/I/713O8pGJ2IL._AC_UF894,1000_QL80_.jpg" alt="Espejo Redondo" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Espejo Redondo Minimalista</h3>
+                            <p class="product-description">Espejo de pared circular con marco fino de madera de nogal. Ideal para recibidores.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$1199.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Diámetro:</label>
+                                <div class="size-options">
+                                    <div class="size-option active" data-size="60cm" data-product="25">60cm</div>
+                                    <div class="size-option" data-size="80cm" data-product="25">80cm</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(25)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-30%</div>
+                        <div class="product-image-container">
+                            <img src="https://betterware.com.mx/cdn/shop/files/22795-1-Difusor-Aromatic-Plus_cb1abe59-9be8-4082-bdce-b870c92aa54a-668373.jpg?v=1727125435" alt="Difusor de Aromas" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Difusor de Aromas LED</h3>
+                            <p class="product-description">Difusor ultrasónico con luz LED de 7 colores. Purifica el aire y humecta tu espacio.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-original">$650.00</span>
+                                <span class="price-current">$455.00</span>
+                                <span class="discount-percentage">30% OFF</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Capacidad:</label>
+                                <div class="size-options">
+                                    <div class="size-option active" data-size="100ml" data-product="26">100ml</div>
+                                    <div class="size-option" data-size="300ml" data-product="26">300ml</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(26)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://i5.walmartimages.com/asr/556e4308-e231-41a3-8b26-4b02567c3792.42dc53cd4826c7481aaf3ef458d31a98.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Manta Tejido Grueso" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Manta de Tejido Grueso</h3>
+                            <p class="product-description">Manta de lana virgen de tejido extra grueso. Lujo y calidez para noches de frío.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$1899.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #F0F8FF;" data-color="Blanco Invierno" data-product="27"></div>
+                                    <div class="color-option" style="background: #E6E6FA;" data-color="Lila" data-product="27"></div>
+                                    <div class="color-option" style="background: #C0C0C0;" data-color="Gris" data-product="27"></div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(27)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-15%</div>
+                        <div class="product-image-container">
+                            <img src="https://m.media-amazon.com/images/I/71v3xVEt2cL._AC_UF350,350_QL80_.jpg" alt="Cesta Organizadora" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Cesta de Mimbre Tejida</h3>
+                            <p class="product-description">Cesta de mimbre natural con asas de cuero sintético. Perfecta para mantas, juguetes o revistas.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-original">$499.99</span>
+                                <span class="price-current">$424.99</span>
+                                <span class="discount-percentage">15% OFF</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Tamaño:</label>
+                                <div class="size-options">
+                                    <div class="size-option" data-size="Chico" data-product="28">Chico</div>
+                                    <div class="size-option active" data-size="Grande" data-product="28">Grande</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(28)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://m.media-amazon.com/images/I/81K9GUJrurL.jpg" alt="Lámpara de Mesa" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Lámpara Nórdica de Mesa</h3>
+                            <p class="product-description">Lámpara minimalista con base de madera y pantalla de tela. Luz suave ideal para lectura o mesita de noche.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-current">$899.99</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Color Pantalla:</label>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background: #FFFFFF; border: 2px solid #333;" data-color="Blanco" data-product="29"></div>
+                                    <div class="color-option" style="background: #000000;" data-color="Negro" data-product="29"></div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(29)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-20%</div>
+                        <div class="product-image-container">
+                            <img src="https://i5.walmartimages.com.mx/samsmx/images/product-images/img_large/981030297l.jpg" alt="Set de Tazas" class="product-image">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Set de 4 Tazas Geométricas</h3>
+                            <p class="product-description">Set de 4 tazas de cerámica esmaltada con patrón moderno. Aptas para microondas y lavavajillas.</p>
+                            
+                            <div class="price-container">
+                                <span class="price-original">$450.00</span>
+                                <span class="price-current">$360.00</span>
+                                <span class="discount-percentage">20% OFF</span>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Diseño:</label>
+                                <div class="size-options">
+                                    <div class="size-option active" data-size="Rayas" data-product="30">Rayas</div>
+                                    <div class="size-option" data-size="Puntos" data-product="30">Puntos</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-add-to-cart" onclick="addToCart(30)">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-categories" style="font-size: 1.1rem; padding: 12px 30px;">
+                    Explorar más Decoración <i class="bi bi-arrow-down-circle"></i>
+                </button>
+            </div>
+            
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card p-4 footer-card h-100">
+                        <h4 class="card-title"><i class="bi bi-shop"></i> Casa Hortensia</h4>
+                        <p class="card-text">Tu tienda en línea de accesorios y moda con un toque artesanal. ¡Hecho con pasión para ti!</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="bi bi-geo-alt-fill"></i> México, CDMX</li>
+                            <li><i class="bi bi-telephone-fill"></i> +52 55 1234 5678</li>
+                            <li><i class="bi bi-envelope-fill"></i> contacto@hortensia.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 footer-card h-100">
+                        <h4 class="card-title"><i class="bi bi-link-45deg"></i> Enlaces Rápidos</h4>
+                        <ul class="list-unstyled">
+                            <li><a href="nosotros.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Acerca de Nosotros</a></li>
+                            <li><a href="#" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Políticas de Envío</a></li>
+                            <li><a href="#" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Devoluciones</a></li>
+                            <li><a href="#" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Preguntas Frecuentes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 footer-card">
+                        <h4 class="card-title"><i class="bi bi-map-fill"></i> Encuéntranos</h4>
+                        <div class="map-wrapper" style="height: 200px;">
+                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15049.23126830588!2d-99.1764656!3d19.4270275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5c35835%3A0x6b6a6c2f0f4b3e6e!2sCDMX%2C%20M%C3%A9xico!5e0!3m2!1ses-419!2smx!4v1703273117498!5m2!1ses-419!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-credit">© 2024 Casa Hortensia. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <script>
+        // Función para obtener el carrito del localStorage
+        function getCart() {
+            const cartString = localStorage.getItem('casaHortensiaCart');
+            return cartString ? JSON.parse(cartString) : [];
+        }
+
+        // Función para guardar el carrito en el localStorage
+        function saveCart(cart) {
+            localStorage.setItem('casaHortensiaCart', JSON.stringify(cart));
+        }
+
+        // --- FUNCIONES DEL MINI CARRITO FLOTANTE ---
+
+        function updateMiniCart() {
+            const cart = getCart();
+            const offcanvasBody = document.getElementById('offcanvasCartBody');
+            const cartItemCount = document.getElementById('cartItemCount');
+            
+            // 1. Actualizar el contador de ítems
+            const totalItems = cart.reduce((count, item) => count + item.quantity, 0);
+            if (cartItemCount) {
+                 cartItemCount.textContent = totalItems;
+            }
+            
+            if (cart.length === 0) {
+                offcanvasBody.innerHTML = `
+                    <div class="text-center p-5">
+                        <i class="bi bi-emoji-frown" style="font-size: 3rem; color: var(--accent);"></i>
+                        <p class="text-muted mt-3">Tu carrito está vacío. ¡Empieza a comprar!</p>
+                        <a href="index.html" class="btn-add-to-cart" style="width: auto;">Explorar</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            let total = 0;
+            
+            const itemsHTML = cart.map(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+
+                return `
+                    <div class="mini-cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="mini-cart-details">
+                            <h6>${item.name}</h6>
+                            <p>${item.quantity} x $${item.price.toFixed(2)}</p>
+                            <p>Opción: ${item.option || 'Estándar'}</p>
+                        </div>
+                        <span class="mini-cart-price">$${subtotal.toFixed(2)}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            // 2. Renderizar el cuerpo del Offcanvas
+            offcanvasBody.innerHTML = `
+                ${itemsHTML}
+                <div class="mini-cart-total">
+                    <span>Subtotal:</span>
+                    <span>$${total.toFixed(2)}</span>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <a href="carrito.html" class="btn-add-to-cart">
+                        <i class="bi bi-cart-check"></i> Ir a Pagar
+                    </a>
+                    <button class="btn-add-to-cart" style="background: #ccc; color: var(--dark);" data-bs-dismiss="offcanvas">
+                        Continuar Comprando
+                    </button>
+                </div>
+            `;
+        }
+
+        // Función para manejar la selección visual de opciones (colores, tamaños, aromas)
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.color-option, .size-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const product = this.getAttribute('data-product');
+                    const selectorType = this.classList.contains('color-option') ? 'color-option' : 'size-option';
+                    
+                    // Remueve 'active' de todas las opciones del mismo grupo (mismo producto y mismo tipo)
+                    const container = this.closest('.product-card');
+                    container.querySelectorAll(`.${selectorType}[data-product="${product}"]`).forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Añade 'active' a la opción seleccionada
+                    this.classList.add('active');
+                });
+            });
+
+            // Asegurarse de que al cargar la página haya una opción activa por defecto si no tienen una
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.querySelectorAll('.option-group').forEach(group => {
+                    // Solo activar la primera si no hay ninguna activa en ese grupo
+                    if (!group.querySelector('.active')) {
+                        const firstOption = group.querySelector('.color-option, .size-option');
+                        if (firstOption) {
+                            firstOption.classList.add('active');
+                        }
+                    }
+                });
+            });
+            
+            // Inicialización y Eventos del Mini Carrito
+            updateMiniCart(); // Cargar el contador al inicio
+
+            // Actualizar el mini carrito cuando se abra el Offcanvas 
+            const cartOffcanvasEl = document.getElementById('cartOffcanvas');
+            if (cartOffcanvasEl) {
+                cartOffcanvasEl.addEventListener('show.bs.offcanvas', updateMiniCart);
+            }
+        });
+
+        // Función para agregar al carrito (ACTUALIZADA con lógica de localStorage)
+        function addToCart(productId) {
+            const container = document.querySelector(`.product-card .btn-add-to-cart[onclick="addToCart(${productId})"]`).closest('.product-card');
+            
+            // 1. Recolectar detalles del producto
+            const name = container.querySelector('.product-title').textContent.trim();
+            const priceText = container.querySelector('.price-current').textContent.replace('$', '').trim();
+            const price = parseFloat(priceText);
+            const image = container.querySelector('.product-image').getAttribute('src');
+            const category = "Hogar"; 
+            
+            // 2. Recolectar opciones seleccionadas
+            let selectedOption = '';
+            
+            // Buscamos todas las opciones activas del producto (colores/acabados y tamaños/aromas/diseños)
+            const activeOptions = container.querySelectorAll('.color-option.active, .size-option.active');
+
+            if (activeOptions.length > 0) {
+                selectedOption = Array.from(activeOptions).map(opt => {
+                    if (opt.hasAttribute('data-color')) return opt.getAttribute('data-color');
+                    if (opt.hasAttribute('data-size')) return opt.getAttribute('data-size');
+                    return '';
+                }).filter(Boolean).join(' / ');
+            } else {
+                 // Si no hay opciones activas (y la inicialización falló o no se seleccionó nada)
+                 alert('Por favor, selecciona las opciones disponibles para el producto.');
+                 return;
+            }
+            
+            // 3. Crear el objeto de producto
+            const newItem = {
+                id: productId,
+                name: name,
+                price: price,
+                quantity: 1, 
+                category: category,
+                image: image,
+                option: selectedOption || 'Estándar'
+            };
+            
+            // 4. Obtener el carrito actual
+            let cart = getCart();
+            
+            // 5. Intentar encontrar si el producto con la misma opción ya existe
+            const existingItemIndex = cart.findIndex(item => item.id === newItem.id && item.option === newItem.option);
+            
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                cart.push(newItem);
+            }
+            
+            // 6. Guardar el carrito y actualizar el mini-carrito
+            saveCart(cart);
+            updateMiniCart(); 
+
+            // Abrir el Offcanvas para que el usuario vea el producto añadido
+            const cartOffcanvas = new bootstrap.Offcanvas(document.getElementById('cartOffcanvas'));
+            cartOffcanvas.show(); 
+        }
+    </script>
+</body>
+</html>
